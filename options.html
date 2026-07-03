@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    :root { --fire:#14a800; --bg:#0f1115; --panel:#171a21; --line:#262b34; --text:#e7eaf0; --muted:#9aa3b2; }
+    * { box-sizing: border-box; }
+    body { font-family:-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text);
+      max-width:640px; margin:0 auto; padding:28px 20px; font-size:14px; }
+    h1 { font-size:18px; } h2 { font-size:14px; margin-top:26px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+    label { display:block; font-weight:600; margin:12px 0 4px; }
+    input, textarea { width:100%; background:var(--panel); color:var(--text); border:1px solid var(--line);
+      border-radius:8px; padding:9px; font-size:13px; font-family:inherit; }
+    textarea { min-height:90px; resize:vertical; }
+    #prompt { min-height:180px; }
+    .row { display:flex; gap:12px; } .row > div { flex:1; }
+    button { margin-top:18px; padding:11px 18px; border:none; border-radius:8px; background:var(--fire);
+      color:white; font-weight:600; cursor:pointer; }
+    button.secondary { background:var(--panel); border:1px solid var(--line); color:var(--text); }
+    .muted { color:var(--muted); font-size:12px; }
+    .saved { color:var(--fire); margin-left:10px; font-size:13px; }
+    a { color:var(--fire); }
+  </style>
+</head>
+<body>
+  <h1>Settings</h1>
+
+  <h2>Gemini API key</h2>
+  <p class="muted">Uses your own key (stored locally on this device only). Get a free one at
+    <a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com/apikey</a>.</p>
+  <input id="apiKey" type="password" placeholder="AIza..." />
+
+  <h2>Freelancer profile</h2>
+  <p class="muted">Fill manually, or auto-fill from your Upwork profile page via the popup, then tweak here.</p>
+  <div class="row">
+    <div><label>Name</label><input id="name" /></div>
+    <div><label>Hourly rate</label><input id="rate" placeholder="$45/hr" /></div>
+  </div>
+  <label>Title</label>
+  <input id="title" placeholder="AI / Full-Stack Engineer" />
+  <label>Past work / details</label>
+  <textarea id="pastWork" placeholder="Key projects, results, stack..."></textarea>
+  <label>Portfolio</label>
+  <textarea id="portfolio" placeholder="Links and short descriptions..."></textarea>
+
+  <h2>Proposal prompt</h2>
+  <p class="muted">This instructs the AI how to write. Edit to match your voice. Click reset to restore the default.</p>
+  <textarea id="prompt"></textarea>
+  <button class="secondary" id="reset" type="button">Reset prompt to default</button>
+
+  <div><button id="save">Save</button><span class="saved" id="savedMsg"></span></div>
+
+  <script src="options.js"></script>
+</body>
+</html>
